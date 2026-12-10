@@ -11,9 +11,11 @@ setup(
     packages=find_packages(exclude=["circuitpython.*", "circuitpython"]),
     install_requires=["numpy",
                       "pyqt6 == 6.4.2",
+                      "pyqt6-qt6 == 6.4.2",  # must match pyqt6, else QtCore DLL load fails
                       "pyqtgraph",
                       "pypylon == 3.0.1",
                       "vidgear[core]",
+                      "setuptools < 81",  # vidgear needs pkg_resources (removed in setuptools 81)
                       "pyserial",
                       "opencv-python"]
 )
